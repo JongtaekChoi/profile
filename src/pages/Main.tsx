@@ -44,6 +44,44 @@ const catalog: CatalogItem[] = [
   },
 ];
 
+const selectedWork = [
+  {
+    name: "English Draftroom",
+    status: "웹 서비스 · 개선 중",
+    summary: "짧은 자유 영작에 AI 피드백을 제공하는 영어 글쓰기 공간. 교정과 자연스러운 표현 제안을 분리해 학습 흐름을 실험하고 있습니다.",
+    stack: "Next.js · TypeScript · Firestore",
+    href: "https://github.com/JongtaekChoi/english-draftroom",
+  },
+  {
+    name: "한자도사",
+    status: "교육 앱 · 개발 중",
+    summary: "한자를 따라 쓰고 부적으로 요괴를 봉인하며 익히는 초등 한자 학습 앱. 8급 50자 코스를 목표로 제작 중입니다.",
+    stack: "React Native · Expo · Skia",
+    href: "https://github.com/JongtaekChoi/hanja-dosa",
+  },
+  {
+    name: "Luna Dungeon",
+    status: "게임 · 프로토타입",
+    summary: "격자형 던전 탐험, 레버와 문 퍼즐, 턴제 전투를 실험 중인 1인칭 RPG. 현재 B1 수직 슬라이스를 검증하고 있습니다.",
+    stack: "Godot · GDScript",
+    href: "https://github.com/JongtaekChoi/luna-dungeon",
+  },
+  {
+    name: "Manga Translator Viewer",
+    status: "개발 도구 · 품질 검증",
+    summary: "만화 이미지의 텍스트를 인식·번역하고 원문 자리를 다시 그리는 크롬 확장·로컬 서버 실험입니다.",
+    stack: "Chrome Extension · Python · Vision OCR",
+    href: "https://github.com/JongtaekChoi/manga-translator-viewer",
+  },
+  {
+    name: "Claude Telegram Bot",
+    status: "오픈소스 도구",
+    summary: "텔레그램으로 로컬 Claude Code·Codex 에이전트를 호출하고 결과를 받아보는 Node.js 기반 브리지입니다.",
+    stack: "Node.js · Telegram · CLI Agents",
+    href: "https://github.com/JongtaekChoi/claude-telegram-bot",
+  },
+];
+
 export default function Main() {
   const scrollToCatalog = () =>
     document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
@@ -127,6 +165,22 @@ export default function Main() {
             </div>
             <a className="project-arrow" href="mailto:jtchoi.apps@gmail.com?subject=2027%EB%85%84%203%EC%9B%94%20%EC%9D%B4%ED%9B%84%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98" aria-label="2027년 3월 이후 협업 문의">↗</a>
           </div>
+        </div>
+      </section>
+
+      <section className="about-strip" aria-labelledby="selected-work-title">
+        <p>IN THE WORKSHOP</p>
+        <h2 id="selected-work-title">만들고, 검증하고, 다듬는 프로젝트.</h2>
+        <div className="work-in-progress-list">
+          {selectedWork.map((project) => (
+            <article className="work-in-progress-item" key={project.name}>
+              <p className="project-type">{project.status}</p>
+              <h3>{project.name}</h3>
+              <p>{project.summary}</p>
+              <p className="project-type">{project.stack}</p>
+              <a href={project.href} target="_blank" rel="noreferrer">프로젝트 저장소 ↗</a>
+            </article>
+          ))}
         </div>
       </section>
 
