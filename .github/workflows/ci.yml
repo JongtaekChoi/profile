@@ -1,0 +1,48 @@
+# PR 에서 도는 검사.
+#
+# 왜 필요한가: `static.yml` 은 main 푸시에만 돌아 GitHub Pages 로 배포한다.
+# PR 단계에는 체크가 하나도 없었다. 자율 파이프라인의 머지 게이트가
+# `checksConclusion === "SUCCESS"` 를 요구하는데 체크가 없으면 상태가
+# 미확인(null)이고, 모르는 것은 초록이 아니라서 머지되지 않는다.
+#
+# **패키지 매니저와 node 버전을 static.yml 과 같게 맞춘다** (yarn, node 20).
+# 이 저장소에는 `package-lock.json`(2024-11)과 `yarn.lock`(2026-02)이 둘 다
+# 추적되고 있다. 배포가 yarn 을 쓰므로 yarn.lock 이 현역이고, npm 으로 검사하면
+# 배포와 다른 의존성으로 통과/실패를 판정하게 된다.
+name: CI
+
+on:
+  pull_request:
+    branches: ["main"]
+  # main 에서도 돌려 둔다. 배포(static.yml)와 별개로 main 이 깨졌는지
+  # 바로 보이는 쪽이 낫다.
+  push:
+    branches: ["main"]
+
+# 같은 PR 에 새 커밋이 올라오면 이전 실행은 버린다. 배포가 아니라 검사이므로
+# 중간 결과를 끝까지 돌릴 이유가 없다.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+
+      - run: yarn install --frozen-lockfile
+
+      - run: yarn lint
+
+      # build 가 `tsc -b && vite build` 라 타입 검사를 품고 있다.
+      # 별도 typecheck 스크립트는 없다.
+      - run: yarn build
