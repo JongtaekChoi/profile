@@ -1,21 +1,25 @@
 import "./App.css";
 
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
-import BlogList from "./pages/BlogList";
-import BlogPost from "./pages/BlogPost";
 import Main from "./pages/Main";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import Projects from "./pages/Projects";
-import CubeBrainTrainer from "./pages/projects/CubeBrainTrainer";
-import Sansu from "./pages/projects/Sansu";
-import ScrollStitchLegalPage from "./pages/ScrollStitchLegalPage";
-import ScrollStitch from "./pages/projects/ScrollStitch";
 import { PRIVACY, SUPPORT } from "./pages/scrollStitchLegal";
-import TacticsBoard from "./pages/TacticsBoard";
+
+// Main stays static (first screen). Everything else is split per route.
+const BlogList = lazy(() => import("./pages/BlogList"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const Projects = lazy(() => import("./pages/Projects"));
+const CubeBrainTrainer = lazy(() => import("./pages/projects/CubeBrainTrainer"));
+const Sansu = lazy(() => import("./pages/projects/Sansu"));
+const ScrollStitch = lazy(() => import("./pages/projects/ScrollStitch"));
+const ScrollStitchLegalPage = lazy(() => import("./pages/ScrollStitchLegalPage"));
+const TacticsBoard = lazy(() => import("./pages/TacticsBoard"));
 
 function App() {
   return (
+    <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
     <Routes>
       <Route path="/" element={<Main />} />
       <Route path="/tactics-board" element={<TacticsBoard />} />
@@ -52,6 +56,7 @@ function App() {
         element={<Navigate to="/privacy-policy" replace />}
       />
     </Routes>
+    </Suspense>
   );
 }
 
