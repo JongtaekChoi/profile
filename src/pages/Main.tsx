@@ -20,7 +20,7 @@ export default function Main() {
   return (
     <main className="portfolio-shell">
       <header className="site-header" aria-label="주요 탐색">
-        <Link className="wordmark" to="/" aria-label="최종택 홈">
+        <Link className="wordmark" to="/" aria-label="JT — 최종택 홈">
           JT<span>.</span>
         </Link>
         <nav>
