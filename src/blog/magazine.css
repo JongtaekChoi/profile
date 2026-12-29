@@ -136,3 +136,19 @@
 }
 /* Balance long Korean headlines without leaving a short orphaned final line. */
 .journal-article-header h1, .journal-feature h2 { text-wrap: balance; }
+
+/* Two-colour pinhole experiment: diagram and screen share a vertical scale. */
+.led-demo-views { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin: 15px 0 20px; }
+.led-demo-views > div { min-width: 0; }
+.led-demo-views svg { margin: 0; border-radius: 5px; }
+.led-view-caption { margin: 6px 0 0; text-align: center; color: var(--journal-muted); font-size: 12px; line-height: 1.55; }
+.led-demo-controls { display: grid; gap: 13px; }
+.led-demo-controls .demo-control output { color: var(--journal-accent); font-variant-numeric: tabular-nums; }
+.led-demo-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 18px 0 12px; }
+.led-demo-metrics > div { padding: 10px; background: #fbfaf7; border: 1px solid var(--journal-line); border-radius: 4px; }
+.led-demo-metrics span { display: block; color: var(--journal-muted); font-size: 12px; }
+.led-demo-metrics strong { font-size: 19px; font-variant-numeric: tabular-nums; }
+.led-demo-result { margin: 0; font-size: 14px; font-weight: 600; min-height: 2.8em; }
+@media(max-width:620px) {
+  .led-demo-views { grid-template-columns: 1fr; gap: 12px; }
+}
