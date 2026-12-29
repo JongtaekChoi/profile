@@ -73,7 +73,9 @@
 .journal-body > p:first-child { font-size: 1.08em; line-height: 1.86; }
 .journal-body > h2 { margin: 2.7em 0 .8em; font-size: clamp(24px, 3.2vw, 30px); font-weight: 700; line-height: 1.5; letter-spacing: -.04em; }
 .journal-body > h3 { font-size: 21px; font-weight: 700; margin: 2em 0 .65em; line-height: 1.5; }
+.journal-body { font-synthesis: weight style; }
 .journal-body strong { font-weight: 700; }
+.journal-body em { font-style: italic; }
 .journal-body a { color: #366252; text-decoration: underline; text-underline-offset: 3px; }
 .journal-body ul, .journal-body ol { padding-left: 1.45em; margin: 0 0 1.25em; }
 .journal-body ul { list-style: disc; }
