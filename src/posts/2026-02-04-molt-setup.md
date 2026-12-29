@@ -2,6 +2,7 @@
 title: "Clawdbot(몰트봇) 실사용 셋업: 텔레그램 그룹 운영 + Mac mini 응답 지연(슬립) 잡기"
 date: "2026-02-04"
 description: "기본 설치는 문서로 넘기고, 내가 실제로 쓰는 방식(그룹/호출 규칙)과 Mac mini에서 가끔 5분 늦게 답하던 슬립/절전 이슈를 정리"
+category: "개발"
 tags: ["molt", "clawdbot", "telegram", "mac-mini", "ops"]
 ---
 

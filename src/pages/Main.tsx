@@ -25,7 +25,7 @@ export default function Main() {
         </Link>
         <nav>
           <button type="button" onClick={scrollToCatalog}>앱 둘러보기</button>
-          <Link to="/blog">개발 기록</Link>
+          <Link to="/blog">글과 기록</Link>
           <a href="mailto:jtchoi.apps@gmail.com">문의</a>
         </nav>
       </header>
@@ -121,7 +121,7 @@ export default function Main() {
         <div>
           <p>
             작은 불편에서 시작해 필요한 기능을 만들고, 실제 기기에서 써보며 다듬습니다.
-            앱을 만드는 과정에서 배운 점은 개발 기록에 남깁니다.
+            앱을 만드는 과정에서 배운 점과 일상의 궁금증은 글로 남깁니다.
           </p>
           <a href="https://github.com/JongtaekChoi" target="_blank" rel="noreferrer">
             GitHub에서 코드 보기 ↗

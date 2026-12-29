@@ -1,137 +1,79 @@
 import { Link } from "react-router-dom";
-import { useEffect, useMemo, useState } from "react";
-import styled from "@emotion/styled";
+import { useEffect, useState } from "react";
+import { coverUrl, getAllPosts, postCategory, formatPostDate, type Post } from "../blog/posts";
+import { BlogLayout } from "../blog/BlogLayout";
 
-import Container from "../ui/Container";
-import { getAllPosts, type Post } from "../blog/posts";
-
-const Wrapper = styled.div`
-  position: relative;
-  max-width: 900px;
-  width: 100%;
-  padding: 2rem;
-  color: #fff;
-  z-index: 1;
-`;
-
-const Title = styled.h1`
-  font-size: 2.4rem;
-  margin-bottom: 1rem;
-`;
-
-const Sub = styled.p`
-  opacity: 0.9;
-  margin-bottom: 2rem;
-`;
-
-const List = styled.div`
-  display: grid;
-  gap: 1rem;
-`;
-
-const Card = styled(Link)`
-  display: block;
-  text-decoration: none;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 12px;
-  padding: 1.25rem 1.25rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
-  }
-`;
-
-const CardTitle = styled.div`
-  color: #2c3e50;
-  font-weight: 800;
-  font-size: 1.2rem;
-  margin-bottom: 0.35rem;
-`;
-
-const CardMeta = styled.div`
-  color: #667;
-  font-size: 0.9rem;
-  margin-bottom: 0.5rem;
-`;
-
-const CardDesc = styled.div`
-  color: #333;
-  line-height: 1.6;
-`;
-
-const TopNav = styled.div`
-  margin-bottom: 1.5rem;
-`;
-
-const NavLink = styled(Link)`
-  display: inline-block;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #fff;
-  text-decoration: none;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.18);
-  }
-`;
+function PostCard({ post, featured = false }: { post: Post; featured?: boolean }) {
+  const { meta, slug } = post;
+  const Heading = featured ? "h2" : "h3";
+  return (
+    <Link className={featured ? "journal-feature" : "journal-card"} to={`/blog/${slug}`}>
+      {meta.cover && (
+        <div className="journal-card-image">
+          <img src={coverUrl(meta.cover)} alt={meta.coverAlt ?? ""} loading={featured ? "eager" : "lazy"} decoding="async" />
+        </div>
+      )}
+      <div className="journal-card-copy">
+        <p className="journal-kicker">{postCategory(post)}{meta.series && <> <span aria-hidden="true">/</span> {meta.series}</>}</p>
+        <Heading>{meta.title}</Heading>
+        {meta.description && <p className="journal-card-description">{meta.description}</p>}
+        <div className="journal-card-bottom">
+          <time dateTime={meta.date}>{formatPostDate(meta.date)}</time>
+          <span aria-hidden="true" className="journal-card-arrow">↗</span>
+        </div>
+      </div>
+    </Link>
+  );
+}
 
 export default function BlogList() {
   const [posts, setPosts] = useState<Post[]>([]);
+  const [category, setCategory] = useState("전체");
   const [loading, setLoading] = useState(true);
-
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    (async () => {
-      try {
-        const all = await getAllPosts();
-        setPosts(all);
-      } catch (e) {
-        console.error(e);
-        setError(e instanceof Error ? e.message : String(e));
-      } finally {
-        setLoading(false);
-      }
-    })();
+    let active = true;
+    getAllPosts()
+      .then((all) => { if (active) setPosts(all); })
+      .catch(() => { if (active) setError(true); })
+      .finally(() => { if (active) setLoading(false); });
+    window.scrollTo(0, 0);
+    return () => { active = false; };
   }, []);
 
-  const empty = useMemo(() => !loading && posts.length === 0, [loading, posts.length]);
+  const categories = ["전체", ...new Set(posts.map(postCategory))];
+  const filtered = category === "전체" ? posts : posts.filter((p) => postCategory(p) === category);
+  const featured = filtered.find((p) => p.meta.featured && p.meta.cover);
+  const remaining = filtered.filter((p) => p.slug !== featured?.slug);
 
   return (
-    <Container>
-      <Wrapper>
-        <TopNav>
-          <NavLink to="/">← 프로필</NavLink>
-        </TopNav>
-
-        <Title>Blog</Title>
-        <Sub>개발하면서 배운 것들/기록들. (Markdown 기반)</Sub>
-
-        {loading && <div>로딩중…</div>}
-        {error && (
-          <div>
-            글 목록을 불러오다가 오류가 났어: <code>{error}</code>
-          </div>
-        )}
-        {empty && !error && (
-          <div>아직 글이 없어. `src/posts`에 마크다운 파일을 추가하면 자동으로 뜸.</div>
-        )}
-
-        <List>
-          {posts.map((p) => (
-            <Card key={p.slug} to={`/blog/${p.slug}`}>
-              <CardTitle>{p.meta.title}</CardTitle>
-              <CardMeta>{p.meta.date}</CardMeta>
-              {p.meta.description ? <CardDesc>{p.meta.description}</CardDesc> : null}
-            </Card>
+    <BlogLayout>
+      <main className="journal-list">
+        <div className="journal-masthead">
+          <h1>글과 기록<span>.</span></h1>
+          <p>일상에서 발견한 궁금증과 만들면서 배운 것들.</p>
+        </div>
+        <div className="journal-filters" aria-label="글 분류">
+          {categories.map((item) => (
+            <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>
+              {item}
+            </button>
           ))}
-        </List>
-      </Wrapper>
-    </Container>
+        </div>
+        {loading && <p className="journal-status" role="status">글을 불러오는 중…</p>}
+        {error && <p className="journal-status" role="alert">글 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>}
+        {!loading && !error && filtered.length === 0 && <p className="journal-status">아직 이 분류의 글이 없습니다.</p>}
+        {featured && <PostCard post={featured} featured />}
+        {remaining.length > 0 && (
+          <section className="journal-archive" aria-label={featured ? "다른 글" : "글 목록"}>
+            <h2>{featured ? "다른 글" : "글 목록"}</h2>
+            <div className="journal-grid">
+              {remaining.map((post) => <PostCard key={post.slug} post={post} />)}
+            </div>
+          </section>
+        )}
+      </main>
+    </BlogLayout>
   );
 }

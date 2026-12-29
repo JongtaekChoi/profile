@@ -1,125 +1,88 @@
 import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import styled from "@emotion/styled";
-
-import Container from "../ui/Container";
-import { getPostBySlug, type Post } from "../blog/posts";
-
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
 import rehypeHighlight from "rehype-highlight";
+import rehypeKatex from "rehype-katex";
+import { BlogLayout } from "../blog/BlogLayout";
+import { coverUrl, getPostBySlug, postCategory, formatPostDate, type Post } from "../blog/posts";
+import PinholeDemo from "../blog/PinholeDemo";
 
 import "highlight.js/styles/github-dark.css";
-
-const Wrapper = styled.div`
-  position: relative;
-  max-width: 900px;
-  width: 100%;
-  padding: 1.25rem;
-  color: #fff;
-  z-index: 1;
-
-  @media (min-width: 768px) {
-    padding: 2rem;
-  }
-`;
-
-const Header = styled.header`
-  margin-bottom: 1.25rem;
-`;
-
-const Title = styled.h1`
-  font-size: 2.2rem;
-  margin-bottom: 0.5rem;
-`;
-
-const Meta = styled.div`
-  opacity: 0.9;
-`;
-
-const TopNav = styled.div`
-  display: flex;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-`;
-
-const NavLink = styled(Link)`
-  display: inline-block;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #fff;
-  text-decoration: none;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.18);
-  }
-`;
-
-const Article = styled.article`
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 12px;
-  padding: 1.5rem;
-  color: #222;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-
-  @media (prefers-color-scheme: dark) {
-    background: rgba(17, 24, 39, 0.92);
-    color: #e5e7eb;
-  }
-`;
+import "katex/dist/katex.min.css";
 
 export default function BlogPost() {
   const { slug } = useParams();
   const [post, setPost] = useState<Post | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    (async () => {
-      if (!slug) return;
-      const p = await getPostBySlug(slug);
-      setPost(p);
+    let active = true;
+    setLoading(true);
+    setError(false);
+    setPost(null);
+    window.scrollTo(0, 0);
+    if (!slug) {
       setLoading(false);
-    })();
+      return;
+    }
+    getPostBySlug(slug)
+      .then((result) => { if (active) setPost(result); })
+      .catch(() => { if (active) setError(true); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, [slug]);
 
+  const visiblePost = post?.slug === slug ? post : null;
+
   return (
-    <Container>
-      <Wrapper>
-        <TopNav>
-          <NavLink to="/blog">← 목록</NavLink>
-          <NavLink to="/">프로필</NavLink>
-        </TopNav>
-
-        {loading && <div>로딩중…</div>}
-
-        {!loading && !post && (
-          <div>
-            글을 찾을 수 없어. <NavLink to="/blog">목록으로</NavLink>
-          </div>
+    <BlogLayout>
+      <main className="journal-reading">
+        <div className="journal-back"><Link to="/blog">← 글 목록</Link></div>
+        {loading && <p className="journal-status" role="status">글을 불러오는 중…</p>}
+        {error && <p className="journal-status" role="alert">글을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>}
+        {!loading && !error && !visiblePost && <p className="journal-status">글을 찾을 수 없습니다.</p>}
+        {visiblePost && (
+          <article aria-labelledby="journal-article-title">
+            <header className="journal-article-header">
+              <p className="journal-kicker">{postCategory(visiblePost)}{visiblePost.meta.series && <> <span aria-hidden="true">/</span> {visiblePost.meta.series}</>}</p>
+              <h1 id="journal-article-title">{visiblePost.meta.title}</h1>
+              {visiblePost.meta.description && <p className="journal-deck">{visiblePost.meta.description}</p>}
+              <div className="journal-byline"><span>최종택</span><span aria-hidden="true">·</span><time dateTime={visiblePost.meta.date}>{formatPostDate(visiblePost.meta.date)}</time></div>
+            </header>
+            {visiblePost.meta.cover && (
+              <figure className="journal-cover">
+                <img src={coverUrl(visiblePost.meta.cover)} alt={visiblePost.meta.coverAlt ?? ""} decoding="async" />
+                {visiblePost.meta.coverCaption && <figcaption>{visiblePost.meta.coverCaption}</figcaption>}
+              </figure>
+            )}
+            <div className="journal-body">
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm, remarkMath]}
+                rehypePlugins={[rehypeKatex, rehypeHighlight]}
+                components={{
+                  p: ({ node, children }) => {
+                    const image = node?.children.length === 1 && node.children[0].type === "element" && node.children[0].tagName === "img" ? node.children[0] : null;
+                    const caption = image && typeof image.properties.title === "string" ? image.properties.title : null;
+                    return image ? <figure>{children}{caption && <figcaption>{caption}</figcaption>}</figure> : <p>{children}</p>;
+                  },
+                  img: ({ src, alt }) => <img src={src} alt={alt ?? ""} loading="lazy" decoding="async" />,
+                  pre: ({ node, children }) => {
+                    const child = node?.children[0];
+                    const classes = child?.type === "element" ? child.properties.className : undefined;
+                    return Array.isArray(classes) && classes.includes("language-pinhole-demo")
+                      ? <PinholeDemo />
+                      : <pre>{children}</pre>;
+                  },
+                }}
+              >{visiblePost.content}</ReactMarkdown>
+              <div className="journal-article-end"><Link to="/blog">← 모든 글 보기</Link></div>
+            </div>
+          </article>
         )}
-
-        {post && (
-          <>
-            <Header>
-              <Title>{post.meta.title}</Title>
-              <Meta>{post.meta.date}</Meta>
-            </Header>
-
-            <Article>
-              <div className="prose prose-slate dark:prose-invert max-w-none">
-                <ReactMarkdown
-                  remarkPlugins={[remarkGfm]}
-                  rehypePlugins={[rehypeHighlight]}
-                >
-                  {post.content}
-                </ReactMarkdown>
-              </div>
-            </Article>
-          </>
-        )}
-      </Wrapper>
-    </Container>
+      </main>
+    </BlogLayout>
   );
 }

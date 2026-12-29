@@ -5,6 +5,12 @@ export type PostMeta = {
   date: string; // ISO-ish (YYYY-MM-DD) recommended
   description?: string;
   tags?: string[];
+  category?: string;
+  series?: string;
+  cover?: string;
+  coverAlt?: string;
+  coverCaption?: string;
+  featured?: boolean;
 };
 
 export type Post = {
@@ -34,7 +40,18 @@ function normalizeMeta(data: Record<string, unknown>, fallbackSlug: string): Pos
 
   const description = typeof data.description === "string" ? data.description : undefined;
 
-  return { title, date, description, tags };
+  const optionalText = (key: string) =>
+    typeof data[key] === "string" ? data[key] as string : undefined;
+
+  return {
+    title, date, description, tags,
+    category: optionalText("category"),
+    series: optionalText("series"),
+    cover: optionalText("cover"),
+    coverAlt: optionalText("coverAlt"),
+    coverCaption: optionalText("coverCaption"),
+    featured: data.featured === true,
+  };
 }
 
 // Vite will turn this into a static import map at build-time.
@@ -74,3 +91,11 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
     content: parsed.content,
   };
 }
+
+export const postCategory = (post: Post) => post.meta.category ?? "기타";
+
+export function coverUrl(cover: string) {
+  return import.meta.env.BASE_URL + cover.replace(/^\/+/, "");
+}
+
+export const formatPostDate = (date: string) => date.replace(/-/g, ".");

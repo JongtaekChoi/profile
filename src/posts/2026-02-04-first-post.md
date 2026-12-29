@@ -2,6 +2,7 @@
 title: "첫 글: profile 레포에 블로그 붙이기"
 date: "2026-02-04"
 description: "GitHub Pages + Vite(React) 프로젝트에 Markdown 블로그를 얹는 최소 세팅 기록"
+category: "개발"
 tags: ["blog", "github-pages", "vite", "react"]
 ---
 
