@@ -152,3 +152,19 @@
 @media(max-width:620px) {
   .led-demo-views { grid-template-columns: 1fr; gap: 12px; }
 }
+
+.bokeh-demo { border: 1px solid var(--journal-line); border-radius: 10px; padding: 18px; margin: 28px 0; background: #f4f3ee; }
+.bokeh-panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.journal-body .bokeh-panels figure { margin: 0 0 12px; min-width: 0; }
+.bokeh-panels svg { display: block; width: 100%; height: auto; }
+.journal-body .bokeh-panels figcaption { margin: 6px 0 0; text-align: center; font-size: 12px; }
+.bokeh-shapes { border: 0; padding: 0; margin: 5px 0 16px; display: flex; gap: 6px; flex-wrap: wrap; }
+.bokeh-shapes legend { font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+.bokeh-shapes button, .bokeh-reset { border: 1px solid #bbbdb2; border-radius: 5px; padding: 7px 12px; min-height: 40px; font-size: 13px; background: #fbfaf7; color: var(--journal-ink); cursor: pointer; }
+.bokeh-shapes button[aria-pressed="true"] { background: var(--journal-green); border-color: var(--journal-green); color: white; }
+.bokeh-slider { display: block; margin: 14px 0; font-size: 13px; }
+.bokeh-slider > span { display: flex; justify-content: space-between; gap: 8px; }
+.bokeh-slider input { width: 100%; accent-color: var(--journal-green); margin: 8px 0 0; }
+.bokeh-range-end { color: var(--journal-muted); }
+.journal-body .bokeh-note { margin: 10px 0 0; font-size: 12px; line-height: 1.65; color: var(--journal-muted); }
+@media (max-width: 580px) { .bokeh-demo { padding: 12px; } .bokeh-panels { grid-template-columns: 1fr; } }

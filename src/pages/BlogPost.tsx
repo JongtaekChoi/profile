@@ -8,6 +8,7 @@ import rehypeKatex from "rehype-katex";
 import { BlogLayout } from "../blog/BlogLayout";
 import { coverUrl, getPostBySlug, postCategory, formatPostDate, type Post } from "../blog/posts";
 import PinholeDemo from "../blog/PinholeDemo";
+import BokehDemo from "../blog/BokehDemo";
 
 import "highlight.js/styles/github-dark.css";
 import "katex/dist/katex.min.css";
@@ -72,9 +73,11 @@ export default function BlogPost() {
                   pre: ({ node, children }) => {
                     const child = node?.children[0];
                     const classes = child?.type === "element" ? child.properties.className : undefined;
-                    return Array.isArray(classes) && classes.includes("language-pinhole-demo")
-                      ? <PinholeDemo />
-                      : <pre>{children}</pre>;
+                    if (Array.isArray(classes)) {
+                      if (classes.includes("language-pinhole-demo")) return <PinholeDemo />;
+                      if (classes.includes("language-bokeh-demo")) return <BokehDemo />;
+                    }
+                    return <pre>{children}</pre>;
                   },
                 }}
               >{visiblePost.content}</ReactMarkdown>
