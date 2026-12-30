@@ -8,6 +8,7 @@ import rehypeKatex from "rehype-katex";
 import { BlogLayout } from "../blog/BlogLayout";
 import { coverUrl, getPostBySlug, postCategory, formatPostDate } from "../blog/posts";
 import PinholeDemo from "../blog/PinholeDemo";
+import FocusDemo from "../blog/FocusDemo";
 import BokehDemo from "../blog/BokehDemo";
 import { ProjectionDemo, CurvedDisplayDemo } from "../blog/ProjectionDemo";
 
@@ -53,6 +54,13 @@ export default function BlogPost() {
                     const classes = child?.type === "element" ? child.properties.className : undefined;
                     if (Array.isArray(classes)) {
                       if (classes.includes("language-pinhole-demo")) return <PinholeDemo />;
+                      if (classes.includes("language-focus-demo")) return <FocusDemo />;
+                      if (classes.includes("language-camera-focus-video")) return (
+                        <figure>
+                          <video src="/profile/notes/pinhole/camera-focus.mp4" poster="/profile/notes/pinhole/camera-focus-poster.webp" controls muted playsInline preload="none" loop style={{width:"100%", display:"block", borderRadius:"5px"}} aria-label="종이 카메라의 경통을 조절하며 전등의 상에 초점을 맞추는 실제 영상"/>
+                          <figcaption>직접 촬영한 영상: 처음에는 전등의 상이 서로 겹치지만, 초점을 조절하면 분리되고 주변의 모습도 드러난다. (음소거, 약 9초)</figcaption>
+                        </figure>
+                      );
                       if (classes.includes("language-bokeh-demo")) return <BokehDemo />;
                       if (classes.includes("language-projection-demo")) return <ProjectionDemo />;
                       if (classes.includes("language-curved-display-demo")) return <CurvedDisplayDemo />;

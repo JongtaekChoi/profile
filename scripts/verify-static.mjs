@@ -43,6 +43,7 @@ for (const url of urls) {
 }
 for (const [slug, demo] of [
   ["2026-12-29-from-pinhole-to-lens", "pinhole-demo"],
+  ["2026-12-29-from-pinhole-to-lens", "focus-demo"],
   ["2026-12-29-heart-shaped-bokeh", "bokeh-demo"],
   ["2026-12-30-eye-and-curved-sensor", "projection-demo"],
   ["2026-12-30-eye-and-curved-sensor", "curved-display-demo"],
@@ -50,4 +51,8 @@ for (const [slug, demo] of [
   const html = await readFile(join(dist,"blog",slug,"index.html"),"utf8");
   assert(html.includes(demo) && html.includes('type="range"'), "Missing initial simulation: " + slug);
 }
+const focusHtml = await readFile(join(dist,"blog","2026-12-29-from-pinhole-to-lens","index.html"),"utf8");
+assert(focusHtml.includes('<video') && focusHtml.includes('src="/profile/notes/pinhole/camera-focus.mp4"'), "Missing camera focus video");
+await access(join(dist,"notes","pinhole","camera-focus.mp4"));
+await access(join(dist,"notes","pinhole","camera-focus-poster.webp"));
 console.log(`Verified ${urls.length} static pages (HTML, metadata, links, images, simulation markup).`);
