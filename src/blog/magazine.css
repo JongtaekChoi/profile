@@ -170,3 +170,13 @@
 .bokeh-range-end { color: var(--journal-muted); }
 .journal-body .bokeh-note { margin: 10px 0 0; font-size: 12px; line-height: 1.65; color: var(--journal-muted); }
 @media (max-width: 580px) { .bokeh-demo { padding: 12px; } .bokeh-panels { grid-template-columns: 1fr; } }
+
+.journal-body .projection-figure { margin: 0 auto 12px; max-width: 520px; }
+.projection-figure svg { width: 100%; display: block; }
+.journal-body .projection-figure figcaption { text-align: center; font-size: 12px; }
+.projection-metrics, .projection-intervals { display: grid; gap: 8px; margin: 10px 0 16px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.projection-intervals { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.projection-metrics > div, .projection-intervals > div { padding: 10px; background: #fbfaf7; border: 1px solid var(--journal-line); border-radius: 5px; }
+.projection-metrics small, .projection-intervals small { display: block; font-size: 11px; color: var(--journal-muted); }
+.projection-metrics strong, .projection-intervals strong { display: block; font-size: 19px; font-variant-numeric: tabular-nums; }
+@media(max-width:580px) { .projection-intervals { grid-template-columns: repeat(2,minmax(0,1fr)); } }

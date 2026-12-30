@@ -36,6 +36,8 @@ for (const url of urls) {
 for (const [slug, demo] of [
   ["2026-12-29-from-pinhole-to-lens", "pinhole-demo"],
   ["2026-12-29-heart-shaped-bokeh", "bokeh-demo"],
+  ["2026-12-30-eye-and-curved-sensor", "projection-demo"],
+  ["2026-12-30-eye-and-curved-sensor", "curved-display-demo"],
 ]) {
   const html = await readFile(join(dist,"blog",slug,"index.html"),"utf8");
   assert(html.includes(demo) && html.includes('type="range"'), "Missing initial simulation: " + slug);

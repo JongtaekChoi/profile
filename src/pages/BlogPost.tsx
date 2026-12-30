@@ -9,6 +9,7 @@ import { BlogLayout } from "../blog/BlogLayout";
 import { coverUrl, getPostBySlug, postCategory, formatPostDate } from "../blog/posts";
 import PinholeDemo from "../blog/PinholeDemo";
 import BokehDemo from "../blog/BokehDemo";
+import { ProjectionDemo, CurvedDisplayDemo } from "../blog/ProjectionDemo";
 
 import "highlight.js/styles/github-dark.css";
 import "katex/dist/katex.min.css";
@@ -53,6 +54,8 @@ export default function BlogPost() {
                     if (Array.isArray(classes)) {
                       if (classes.includes("language-pinhole-demo")) return <PinholeDemo />;
                       if (classes.includes("language-bokeh-demo")) return <BokehDemo />;
+                      if (classes.includes("language-projection-demo")) return <ProjectionDemo />;
+                      if (classes.includes("language-curved-display-demo")) return <CurvedDisplayDemo />;
                     }
                     return <pre>{children}</pre>;
                   },
