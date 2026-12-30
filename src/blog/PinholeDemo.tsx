@@ -7,8 +7,9 @@ const GREEN = "#35e85b";
 const MIX = "#ffef48";
 
 export default function PinholeDemo() {
-  const [hasPlate, setHasPlate] = useState(false);
-  const [diameter, setDiameter] = useState(3);
+  const [opening, setOpening] = useState(26);
+  const hasPlate = opening < 26;
+  const diameter = opening <= 20 ? opening : ([30, 40, 60, 80, 100][opening - 21] ?? 100);
   const [distance, setDistance] = useState(40);
   const [spacing, setSpacing] = useState(15);
   const id = useId().replace(/:/g, "");
@@ -34,14 +35,14 @@ export default function PinholeDemo() {
   return (
     <section className="pinhole-demo led-demo" aria-label="네 LED 바늘구멍 사진기 시뮬레이션">
       <div className="demo-heading">
-        <h3>차광판이 있으면 무엇이 달라질까?</h3>
-        <p>먼저 차광판 없이 빛이 스크린에 닿는 모습을 보고, 작은 구멍이 있는 판을 넣어 보자.</p>
+        <h3>구멍을 조금씩 줄여 보자</h3>
+        <p>아무것도 가리지 않은 상태에서 시작해 구멍을 줄이면 네 불빛을 구별할 수 있을까?</p>
       </div>
-      <fieldset className="bokeh-shapes" style={{marginTop:"14px"}}>
-        <legend>빛이 지나가는 길</legend>
-        <button type="button" aria-pressed={!hasPlate} onClick={() => setHasPlate(false)}>차광판 없음</button>
-        <button type="button" aria-pressed={hasPlate} onClick={() => setHasPlate(true)}>바늘구멍 있는 판</button>
-      </fieldset>
+      <div className="demo-control" style={{marginTop:"16px"}}>
+        <label htmlFor={id+"-hole"}>빛이 통과하는 구멍</label><output htmlFor={id+"-hole"}>{hasPlate ? diameter+"mm" : "차광판 없음"}</output>
+        <input id={id+"-hole"} type="range" min="1" max="26" step="1" value={opening} aria-valuetext={hasPlate ? diameter+"mm" : "차광판 없음"} onChange={event=>setOpening(Number(event.currentTarget.value))}/>
+      </div>
+      <div style={{display:"flex",justifyContent:"space-between",fontSize:"12px",color:"#626970"}}><span>작은 구멍</span><span>차광판 없음</span></div>
       <div className="led-demo-views">
         <div>
           <svg viewBox="0 0 360 220" role="img" aria-label={hasPlate ? "네 LED가 작은 구멍을 지나 뒤집힌 상을 만든다." : "네 LED 각각에서 출발한 빛이 스크린 넓은 면에 도달한다."}>
@@ -86,10 +87,6 @@ export default function PinholeDemo() {
       </div>
       <div className="led-demo-controls">
         <div className="demo-control">
-          <label htmlFor={id+"-hole"}>구멍 지름</label><output htmlFor={id+"-hole"}>{hasPlate ? diameter+"mm" : "판 없음"}</output>
-          <input id={id+"-hole"} type="range" min="1" max="20" step="1" value={diameter} disabled={!hasPlate} onChange={event=>setDiameter(Number(event.currentTarget.value))}/>
-        </div>
-        <div className="demo-control">
           <label htmlFor={id+"-distance"}>LED와 판 위치 사이 거리</label><output htmlFor={id+"-distance"}>{distance}cm</output>
           <input id={id+"-distance"} type="range" min="30" max="200" step="5" value={distance} onChange={event=>setDistance(Number(event.currentTarget.value))}/>
         </div>
@@ -105,7 +102,7 @@ export default function PinholeDemo() {
       <p className="led-demo-result" aria-live="polite" style={{marginTop:"16px"}}>
         {!hasPlate ? "네 LED에서 온 빛이 모두 스크린 전체에 닿아 각각의 위치를 구분할 수 없다." : overlapping ? "서로 다른 LED의 상이 겹친다. 겹친 영역은 노란색 계열로 보일 수 있다." : touching ? "이웃한 상은 거의 맞닿아 보인다." : "네 LED의 상이 서로 떨어져 보인다. 물체의 위치를 구분할 수 있다."}
       </p>
-      <p className="demo-note">빛의 직진과 원형 구멍, 작은 LED 네 개를 가정했다. 차광판이 없을 때의 색은 가산혼합을 설명하기 위한 개념도이며, 실제 밝기 분포·광원 크기·회절 등은 반영하지 않았다.</p>
+      <p className="demo-note">빛의 직진과 원형 구멍, 작은 LED 네 개를 가정했다. 차광판이 없을 때의 색은 가산혼합을 설명하기 위한 개념도이며, 구멍 크기에 따른 실제 밝기 변화, 광원 크기와 회절은 반영하지 않았다.</p>
     </section>
   );
 }

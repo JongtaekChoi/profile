@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-labelledby="title">
+<title id="title">주변 빛이 있을 때와 없을 때 같은 희미한 투영상을 비교</title>
+<rect x="1" y="1" width="638" height="338" rx="20" fill="#f8fafc" stroke="#dbe5ed" stroke-width="2"/>
+<defs>
+  <g id="image"><g transform="rotate(180 140 103)"><rect width="280" height="206" fill="#192f3d"/><circle cx="235" cy="42" r="20" fill="#eac17b"/><path d="M0 184 L80 69 L158 184Z" fill="#456e58"/><path d="M96 206 L190 92 L280 185 V206Z" fill="#638566"/><rect x="76" y="141" width="74" height="65" fill="#b2a287"/><path d="M64 141 L113 99 L163 141Z" fill="#a96654"/><rect x="102" y="166" width="22" height="40" fill="#5d4940"/></g></g>
+</defs>
+<g font-family="Pretendard, Noto Sans KR, Apple SD Gothic Neo, sans-serif" text-anchor="middle">
+<text x="170" y="42" font-size="24" font-weight="700" fill="#17334b">주변이 밝을 때</text>
+<text x="470" y="42" font-size="24" font-weight="700" fill="#17334b">주변 빛을 가렸을 때</text>
+<g transform="translate(30 60)"><use href="#image"/><rect width="280" height="206" fill="#e9e5dc" opacity=".86"/><rect width="280" height="206" fill="none" stroke="#9faab0"/></g>
+<g transform="translate(330 60)"><use href="#image"/><rect width="280" height="206" fill="#08090b" opacity=".50"/><rect width="280" height="206" fill="none" stroke="#9faab0"/></g>
+<text x="170" y="300" font-size="19" fill="#536374">상이 희미하게 보인다</text>
+<text x="470" y="300" font-size="19" fill="#536374">상의 모습이 잘 구별된다</text>
+<text x="320" y="325" font-size="15" fill="#657687">두 그림의 투영된 빛은 같다고 가정한 개념도</text>
+</g></svg>
