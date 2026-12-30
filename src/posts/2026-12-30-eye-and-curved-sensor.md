@@ -76,6 +76,18 @@ tags: ["physics", "optics", "photography", "geometry", "vision"]
 
 둥근 공간을 평면에 옮기는 과정에서는 무엇을 유지하느냐에 따라 모양이나 크기, 거리 등에 차이가 생긴다.
 
+이러한 현상을 인물 사진을 찍을 때 활용할 수도 있다.
+
+광각 카메라로 전신사진을 찍을 때 얼굴을 화면 중앙에 가깝게 두고, 발은 화면 아래쪽 가장자리에 놓아 보자. 머리 위에 여백을 두는 구도이다.
+
+![왼쪽은 일반적인 전신사진 구도, 오른쪽은 같은 사람의 얼굴을 화면 중앙에 더 가깝게 두고 발을 아래쪽 가장자리에 배치한 광각 구도의 예시](/profile/notes/curved-sensor/portrait-comparison.webp "왼쪽: 일반적인 전신 구도. 오른쪽: 광각 렌즈를 활용해 얼굴을 중앙에 가깝게, 발을 아래쪽에 배치한 구도. 원리를 설명하기 위한 AI 생성 이미지이며 실제 비교 촬영 결과가 아니다.")
+
+평면 사영의 주변부 특성에 가까운 거리와 낮은 촬영 각도에서 생기는 원근감이 더해지면, 다리가 상대적으로 길고 얼굴이 작아 보이는 효과를 얻을 수 있다.
+
+다만 초점거리를 짧게 바꾸는 것만으로 신체 비율이 달라지는 것은 아니다. 같은 위치와 방향에서 촬영한다면 더 넓은 범위가 기록될 뿐이다. 실제 비교는 촬영 거리와 카메라의 방향, 사진 속 피사체의 위치를 함께 고려해야 한다.
+
+사진을 찍을 때 흔히 사용하는 구도에도 이러한 광학적 원리가 숨어 있다.
+
 ## 그런데 왜 카메라의 센서는 평평할까?
 
 여기서 다시 생각해 보았다.
@@ -167,3 +179,4 @@ VR 헤드셋은 화면과 눈의 상대적인 위치를 어느 정도 고정하�
 - [National Eye Institute — How the Eyes Work](https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work) — 눈의 구조와 빛의 경로
 - [National Eye Institute — About the Eye](https://www.nei.nih.gov/eye-health-information/healthy-vision/nei-for-kids/about-eye) — 망막과 중심와
 - [Gaschet et al. — Methodology to design optical systems with curved sensors](https://pubmed.ncbi.nlm.nih.gov/30874144/) — 곡면 센서를 이용한 광학계 설계 연구
+- [경기도 — 다리 길어 보이게 찍는 인생 사진 촬영법](https://www.gg.go.kr/myggd/vol150/sub3_4.html) — 전신 사진의 구도와 촬영 위치
