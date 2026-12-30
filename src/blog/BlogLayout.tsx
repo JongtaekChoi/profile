@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "../ui/SiteLink";
 import "./magazine.css";
 
 export function BlogLayout({ children }: { children: ReactNode }) {

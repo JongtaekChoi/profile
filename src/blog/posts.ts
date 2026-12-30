@@ -54,42 +54,30 @@ function normalizeMeta(data: Record<string, unknown>, fallbackSlug: string): Pos
   };
 }
 
-// Vite will turn this into a static import map at build-time.
+// Eager Markdown loading lets the same components render complete HTML at build time
+// and hydrate without requesting content from a server.
 const postModules = import.meta.glob<string>("../posts/*.md", {
   query: "?raw",
   import: "default",
+  eager: true,
 });
 
-export async function getAllPosts(): Promise<Post[]> {
-  const entries = await Promise.all(
-    Object.entries(postModules).map(async ([path, loader]) => {
-      const raw = await loader();
-      const slug = slugFromPath(path);
-      const parsed = matter(raw);
-      return {
-        slug,
-        meta: normalizeMeta(parsed.data as Record<string, unknown>, slug),
-        content: parsed.content,
-      } satisfies Post;
-    })
-  );
-
-  return entries.sort((a, b) => (a.meta.date < b.meta.date ? 1 : -1));
-}
-
-export async function getPostBySlug(slug: string): Promise<Post | null> {
-  const matchEntry = Object.entries(postModules).find(([path]) => slugFromPath(path) === slug);
-  if (!matchEntry) return null;
-
-  const [path, loader] = matchEntry;
-  const raw = await loader();
+const posts = Object.entries(postModules).map(([path, raw]) => {
+  const slug = slugFromPath(path);
   const parsed = matter(raw);
-
   return {
-    slug: slugFromPath(path),
+    slug,
     meta: normalizeMeta(parsed.data as Record<string, unknown>, slug),
     content: parsed.content,
-  };
+  } satisfies Post;
+}).sort((a, b) => b.meta.date.localeCompare(a.meta.date) || b.slug.localeCompare(a.slug));
+
+export function getAllPosts(): Post[] {
+  return posts;
+}
+
+export function getPostBySlug(slug: string): Post | null {
+  return posts.find(post => post.slug === slug) ?? null;
 }
 
 export const postCategory = (post: Post) => post.meta.category ?? "기타";

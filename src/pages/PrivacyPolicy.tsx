@@ -1,6 +1,6 @@
 import Container from "../ui/Container";
 import styled from "@emotion/styled";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "../ui/SiteLink";
 
 const ContentWrapper = styled.div`
   position: relative;

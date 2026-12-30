@@ -1,6 +1,6 @@
 import Container from "../ui/Container";
 import { H1 } from "../ui/styled";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "../ui/SiteLink";
 import screenshot1 from "src/assets/screenshot1.png";
 import screenshot2 from "src/assets/screenshot2.png";
 import screenshot3 from "src/assets/screenshot3.png";

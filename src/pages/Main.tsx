@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "../ui/SiteLink";
 import { catalog, selectedWork, type CatalogMark } from "../data/projects";
 
 /**

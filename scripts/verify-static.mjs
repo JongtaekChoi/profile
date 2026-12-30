@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { readFile, access } from "node:fs/promises";
+import { join } from "node:path";
+
+const dist = "dist";
+const site = "https://jongtaekchoi.github.io/profile/";
+const sitemap = await readFile(join(dist, "sitemap.xml"), "utf8");
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+assert(urls.length > 0 && new Set(urls).size === urls.length, "Sitemap must contain unique URLs");
+for (const url of urls) {
+  assert(url.startsWith(site) && !url.includes("#") && url.endsWith("/"), url);
+  const path = url.slice(site.length);
+  const html = await readFile(join(dist, path, "index.html"), "utf8");
+  assert(html.includes(`<link rel="canonical" href="${url}">`), "canonical: " + path);
+  assert(html.includes('<meta name="description" content="'), "description: " + path);
+  const body = html.split('<div id="root">')[1];
+  assert(body && /<h1\b/.test(body), "Empty static body: " + path);
+  if (path.startsWith("blog/") && path !== "blog/") {
+    assert(/<article\b/.test(body) && /class="journal-body"/.test(body), "Missing article: " + path);
+    const data = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
+    assert(data && JSON.parse(data[1])["@type"] === "BlogPosting", "article data: " + path);
+    const cover = html.match(/<meta property="og:image" content="([^"]+)">/);
+    if (cover) {
+      assert(cover[1].startsWith(site), "cover URL: " + path);
+      await access(join(dist, cover[1].slice(site.length)));
+    }
+  }
+  for (const match of body.matchAll(/<(?:a|img)\b[^>]*?\b(?:href|src)="(\/profile\/[^"#?]*)"/g)) {
+    const target = match[1].slice("/profile/".length);
+    await access(join(dist, target));
+  }
+  for (const match of html.matchAll(/<link\b[^>]*?rel="stylesheet"[^>]*?href="(\/profile\/[^"]+)"/g)) {
+    await access(join(dist, match[1].slice("/profile/".length)));
+  }
+}
+for (const [slug, demo] of [
+  ["2026-12-29-from-pinhole-to-lens", "pinhole-demo"],
+  ["2026-12-29-heart-shaped-bokeh", "bokeh-demo"],
+]) {
+  const html = await readFile(join(dist,"blog",slug,"index.html"),"utf8");
+  assert(html.includes(demo) && html.includes('type="range"'), "Missing initial simulation: " + slug);
+}
+console.log(`Verified ${urls.length} static pages (HTML, metadata, links, images, simulation markup).`);

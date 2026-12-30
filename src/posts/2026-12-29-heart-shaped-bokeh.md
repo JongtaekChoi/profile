@@ -12,7 +12,7 @@ tags: ["physics", "optics", "photography", "bokeh"]
 
 사진을 찍다 보면 배경의 가로등이나 작은 전구가 동그란 빛망울처럼 보일 때가 있다. 때로는 동그라미가 아니라 육각형이나 하트 모양으로 나타나기도 한다.
 
-[지난 글에서 바늘구멍 사진기와 렌즈의 원리](/profile/#/blog/2026-12-29-from-pinhole-to-lens)를 생각해 보다가 또 다른 궁금증이 생겼다. 카메라 앞에 하트 모양 구멍이 뚫린 종이를 대면 배경의 불빛이 정말 하트 모양으로 찍힐까? 그런데 초점이 맞는 물체도 하트 모양으로 찍히는 걸까?
+[지난 글에서 바늘구멍 사진기와 렌즈의 원리](/profile/blog/2026-12-29-from-pinhole-to-lens/)를 생각해 보다가 또 다른 궁금증이 생겼다. 카메라 앞에 하트 모양 구멍이 뚫린 종이를 대면 배경의 불빛이 정말 하트 모양으로 찍힐까? 그런데 초점이 맞는 물체도 하트 모양으로 찍히는 걸까?
 
 ## 빛이 한 점에 모이지 않는다면
 
@@ -95,7 +95,7 @@ $$
 
 ### 참고 자료
 
-- [앞 글 — 바늘구멍만으로 어떻게 사진을 찍을까?](/profile/#/blog/2026-12-29-from-pinhole-to-lens)
+- [앞 글 — 바늘구멍만으로 어떻게 사진을 찍을까?](/profile/blog/2026-12-29-from-pinhole-to-lens/)
 - [OpenStax — Thin Lenses](https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses) — 렌즈와 빛의 경로
 - [Tamron — 28-200mm F/2.8-5.6 Di III RXD 사양](https://www.tamron.com/global/consumer/lenses/a071/spec.html) — 렌즈 사양
 - [Wex Photo Video — Make a DIY Filter for Heart-Shaped Bokeh](https://www.wexphotovideo.com/blog/tips-tricks/portraiture-studio/make-a-diy-filter-for-heart-shaped-bokeh/) — 하트 모양 보케 필터 제작 예시

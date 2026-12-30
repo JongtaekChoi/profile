@@ -107,7 +107,7 @@ ChatGPT와 대화하면서 내 추론을 확인하고 회절과 피사계 심도
 
 ---
 
-**후속 글:** [왜 사진 속 불빛은 하트 모양이 될까?](/profile/#/blog/2026-12-29-heart-shaped-bokeh)
+**후속 글:** [왜 사진 속 불빛은 하트 모양이 될까?](/profile/blog/2026-12-29-heart-shaped-bokeh/)
 
 ### 참고 자료
 

@@ -1,12 +1,12 @@
-import { Link, useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { SiteLink as Link } from "../ui/SiteLink";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeHighlight from "rehype-highlight";
 import rehypeKatex from "rehype-katex";
 import { BlogLayout } from "../blog/BlogLayout";
-import { coverUrl, getPostBySlug, postCategory, formatPostDate, type Post } from "../blog/posts";
+import { coverUrl, getPostBySlug, postCategory, formatPostDate } from "../blog/posts";
 import PinholeDemo from "../blog/PinholeDemo";
 import BokehDemo from "../blog/BokehDemo";
 
@@ -15,36 +15,13 @@ import "katex/dist/katex.min.css";
 
 export default function BlogPost() {
   const { slug } = useParams();
-  const [post, setPost] = useState<Post | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setError(false);
-    setPost(null);
-    window.scrollTo(0, 0);
-    if (!slug) {
-      setLoading(false);
-      return;
-    }
-    getPostBySlug(slug)
-      .then((result) => { if (active) setPost(result); })
-      .catch(() => { if (active) setError(true); })
-      .finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
-  }, [slug]);
-
-  const visiblePost = post?.slug === slug ? post : null;
+  const visiblePost = slug ? getPostBySlug(slug) : null;
 
   return (
     <BlogLayout>
       <main className="journal-reading">
         <div className="journal-back"><Link to="/blog">← 글 목록</Link></div>
-        {loading && <p className="journal-status" role="status">글을 불러오는 중…</p>}
-        {error && <p className="journal-status" role="alert">글을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>}
-        {!loading && !error && !visiblePost && <p className="journal-status">글을 찾을 수 없습니다.</p>}
+        {!visiblePost && <p className="journal-status">글을 찾을 수 없습니다.</p>}
         {visiblePost && (
           <article aria-labelledby="journal-article-title">
             <header className="journal-article-header">
