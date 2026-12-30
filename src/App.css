@@ -19,3 +19,11 @@
 .hero-bottom p,.project-description,.detail-grid p,.work-in-progress-item>p:not(.project-type){overflow-wrap:break-word;text-wrap:pretty}
 .about-strip>div,.site-footer>p{text-wrap:pretty}
 @media(max-width:700px){.work-in-progress-list{grid-template-columns:1fr!important}.work-in-progress-item{padding:16px 0}}
+
+
+/* The original hand-drawn favicon is preserved as a small personal keepsake. */
+.first-favicon{display:flex;align-items:center;gap:14px;margin:0;min-width:0;color:var(--muted)}
+.first-favicon img{width:56px;height:56px;object-fit:contain;border-radius:8px}
+.first-favicon figcaption{font-size:13px;line-height:1.5;word-break:keep-all}
+.site-footer>p{grid-column:auto;margin:0;align-self:center;text-align:right}
+@media(max-width:760px){.site-footer>p{text-align:left}.site-footer{gap:28px}}

@@ -13,6 +13,14 @@ for (const url of urls) {
   const html = await readFile(join(dist, path, "index.html"), "utf8");
   assert(html.includes(`<link rel="canonical" href="${url}">`), "canonical: " + path);
   assert(html.includes('<meta name="description" content="'), "description: " + path);
+  for (const icon of ["favicon.svg", "favicon-32.png"]) {
+    assert(html.includes(`href="/profile/${icon}"`), "favicon: " + path);
+    await access(join(dist, icon));
+  }
+  if (path === "") {
+    assert(html.includes("아들이 그려 준, 나의 첫 파비콘.") && html.includes('src="/profile/drawing.png"'), "Original favicon keepsake");
+    await access(join(dist, "drawing.png"));
+  }
   const body = html.split('<div id="root">')[1];
   assert(body && /<h1\b/.test(body), "Empty static body: " + path);
   if (path.startsWith("blog/") && path !== "blog/") {

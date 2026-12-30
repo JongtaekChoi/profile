@@ -132,6 +132,10 @@ export default function Main() {
       <footer className="site-footer">
         <div><strong>새로운 앱도 만들고 있습니다.</strong><br />앱에 대한 의견이나 협업 제안을 보내 주세요.</div>
         <a href="mailto:jtchoi.apps@gmail.com">jtchoi.apps@gmail.com ↗</a>
+        <figure className="first-favicon">
+          <img src={import.meta.env.BASE_URL + "drawing.png"} alt="아들이 그려 준 첫 파비콘" width={56} height={56} loading="lazy" />
+          <figcaption>아들이 그려 준, 나의 첫 파비콘.</figcaption>
+        </figure>
         <p>© {new Date().getFullYear()} Jongtaek Choi</p>
       </footer>
     </main>
