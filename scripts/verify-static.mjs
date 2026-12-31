@@ -25,6 +25,16 @@ for (const url of urls) {
   assert(body && /<h1\b/.test(body), "Empty static body: " + path);
   if (path.startsWith("blog/") && path !== "blog/") {
     assert(/<article\b/.test(body) && /class="journal-body"/.test(body), "Missing article: " + path);
+    // Paired emphasis delimiters must not leak into prose (e.g. Korean particles after parentheses).
+    // Code, math, and SVG can contain literal asterisks, so exclude them.
+    const article = body.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? "";
+    const prose = article.replace(/<(pre|code|math|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+    for (const [, value] of prose.matchAll(/>([^<]+)</g)) {
+      assert(!/\*\*[^*\s](?:[^*]*?[^*\s])?\*\*/u.test(value),
+        "Unrendered bold Markdown: " + path + " — " + value.trim());
+      assert(!/(?:^|[^*])\*[^*\s](?:[^*]*?[^*\s])?\*(?!\*)/u.test(value),
+        "Unrendered italic Markdown: " + path + " — " + value.trim());
+    }
     const data = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
     assert(data && JSON.parse(data[1])["@type"] === "BlogPosting", "article data: " + path);
     const cover = html.match(/<meta property="og:image" content="([^"]+)">/);
